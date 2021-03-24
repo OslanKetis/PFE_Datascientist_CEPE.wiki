@@ -30,4 +30,32 @@ admises comme patients à l'hôpital plus de 24 heures.
 
 ***
 
+# Spécifications
 
+La base est réparties en 4 tables:
+* CARACTERISTIQUES qui décrit les circonstances générales de l’accident
+* LIEUX qui décrit le lieu principal de l’accident même si celui-ci s’est déroulé à une intersection
+* VEHICULES qui décrit les véhicules impliqués
+* USAGERS qui décrit les usagers impliqués
+
+La géolocalisation de l'accident peut être faite de plusieurs manières:
+* adresse partielle non normalisée (champ adr)
+* coordonnées gps (projection WGS84)
+* numéro de la route, PR de rattachement et distance curviligne à ce PR
+
+## Jointures
+
+* CARACTERISTIQUES --> LIEUX : Num_Acc (1,1)
+* CARACTERISTIQUES --> VÉHICULES : Num_Acc (1,*)
+   * id_vehicule (num) : Identifiant unique du véhicule repris pour chacun des usagers occupant ce véhicule (y compris les piétons qui sont rattachés aux véhicules qui les ont heurtés)
+   * Num_Veh (alpha): Identifiant du véhicule repris pour chacun des usagers occupant ce véhicule (y compris les piétons qui sont rattachés aux véhicules qui les ont heurtés)
+* CARACTERISTIQUES --> USAGERS : Num_Acc (1,*)
+   * id_vehicule (num)
+   * Num_Veh (alpha)
+
+*** 
+
+# Choix de limitations
+
+Nous limiterons notre recherche sur les années 2017-2018-2019 dans un premier temps.
+Géolocalisation: nous ne prendrons que les accident qui ont une coordonnée GPS
