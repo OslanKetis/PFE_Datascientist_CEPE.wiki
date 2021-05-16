@@ -43,7 +43,12 @@ La géolocalisation de l'accident peut être faite de plusieurs manières:
 * coordonnées gps (projection WGS84)
 * numéro de la route, PR de rattachement et distance curviligne à ce PR
 
-## Jointures
+# Choix de limitations
+
+Nous limiterons notre recherche sur les années 2017-2018-2019 dans un premier temps.
+Géolocalisation: nous ne prendrons que les accident qui ont une coordonnée GPS
+
+## Jointures (Data_management.rmd)
 
 * CARACTERISTIQUES --> LIEUX : Num_Acc (1,1)
 * CARACTERISTIQUES --> VÉHICULES : Num_Acc (1,*)
@@ -55,7 +60,14 @@ La géolocalisation de l'accident peut être faite de plusieurs manières:
 
 *** 
 
-# Choix de limitations
 
-Nous limiterons notre recherche sur les années 2017-2018-2019 dans un premier temps.
-Géolocalisation: nous ne prendrons que les accident qui ont une coordonnée GPS
+# Choix de variables (Data_management.rmd)
+38 variables au total
+Création de variables : Age, secu_or_not, secu_level, grave_or_not
+Suppression de variables : -Num_Acc, -id_vehicule, -num_veh, -com, -hrmn, -an, -an_nais, -grav, -secu1, -secu2, -secu3
+recodage de variables : 
+
+
+# Deeplearning with Keras
+37 variables en entrée (sans sélection) => 394 variables dummy
+1 variable de prédiction (grave_or_not)
