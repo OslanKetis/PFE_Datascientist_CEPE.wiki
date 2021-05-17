@@ -48,7 +48,8 @@ La géolocalisation de l'accident peut être faite de plusieurs manières:
 Nous limiterons notre recherche sur les années 2017-2018-2019 dans un premier temps.
 Géolocalisation: nous ne prendrons que les accident qui ont une coordonnée GPS
 
-# Jointures (Data_management.rmd, data 2019 only)
+# Jointures
+_(Data_management.rmd, data 2019 only)_
 
 * CARACTERISTIQUES --> LIEUX : Num_Acc (1,1)
 * CARACTERISTIQUES --> VÉHICULES : Num_Acc (1,*)
@@ -60,7 +61,8 @@ Géolocalisation: nous ne prendrons que les accident qui ont une coordonnée GPS
 
 *** 
 
-# Choix de variables (Data_management.rmd, data 2019 only)
+# Choix de variables 
+_(Data_management.rmd, data 2019 only)_
 38 variables au total
 Création de variables : 
 Age, 
@@ -96,7 +98,8 @@ place
 trajet
 
 
-# Statistique Descriptive (stat_desc.rmd, data 2019 only)
+# Statistique Descriptive
+_(stat_desc.rmd, data 2019 only)_
 -Nombre d'accidents par mois
 -Nombre d'accidents par jour pour chaque mois
 -Nombre d'accidents par heure
@@ -106,12 +109,24 @@ Analyse de corrélation
 - caractéristiques : circ et nbv sont corrélées, choisir une seule parmi les circ
 - vehicules: obs et obsm correlées
 
-# Modélisation (Tidymodel.rmd, data 2019 only)
-
+# Modélisation 
+_(Tidymodel.rmd, data 2019 only)_
 ## problématique 1 : 
 prédire le niveau de gravité : 1 = gravement blessé ou tué, 2 = rien ou blessé legerement
 
-Recette de base : 
+Input table : gravity_tidymodel (Recette de base)
+Models : 
+1. Logistic Regression Models
+2. Random Forest Models
+3. Boosted Trees
+4. linear support vector machines
+5. polynomial support vector machines
+6. K-Nearest Neighbor Models
+7. MARS
+8. Decision_tree
+9. Single Layer Neural Network
+10. **cela serait bien de faire un ridge ou lasso**
+
 
 
 
