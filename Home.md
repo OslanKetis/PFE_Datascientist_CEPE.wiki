@@ -48,8 +48,11 @@ La géolocalisation de l'accident peut être faite de plusieurs manières:
 Nous limiterons notre recherche sur les années 2017-2018-2019 dans un premier temps.
 Géolocalisation: nous ne prendrons que les accident qui ont une coordonnée GPS
 
-# Jointures
+
+# Data management
 _(Data_management.rmd, data 2019 only)_
+
+## Jointures
 
 * CARACTERISTIQUES --> LIEUX : Num_Acc (1,1)
 * CARACTERISTIQUES --> VÉHICULES : Num_Acc (1,*)
@@ -61,8 +64,7 @@ _(Data_management.rmd, data 2019 only)_
 
 *** 
 
-# Choix de variables 
-_(Data_management.rmd, data 2019 only)_
+## Choix de variables 
 38 variables au total
 Création de variables : 
 Age, 
@@ -96,6 +98,7 @@ surf
 manv
 place
 trajet
+actp
 
 
 # Statistique Descriptive
@@ -112,7 +115,7 @@ Analyse de corrélation
 # Modélisation 
 _(Tidymodel.rmd, data 2019 only)_
 ## problématique 1 : 
-prédire le niveau de gravité : 1 = gravement blessé ou tué, 2 = rien ou blessé legerement
+### prédire le niveau de gravité : 1 = gravement blessé ou tué, 2 = rien ou blessé legerement
 
 Input table : gravity_tidymodel (Recette de base)
 Models : 
@@ -181,4 +184,8 @@ Other try : à calibrer
 
 ## CV codé à la main en 10 blocs: 
 Attention, avant de rentrer dans cv, il faut réxécuter "model <- keras_model_sequential()" and "model %>% compile"
-Question à poser à Martial ??? : au bout de 4-5 boucles, accuracy s'approche d'1,             
+Question à poser à Martial ??? : au bout de 4-5 boucles, accuracy s'approche d'1,    
+
+
+
+# Time series : prediction de nombre d'accident
