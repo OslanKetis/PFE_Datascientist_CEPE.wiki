@@ -63,11 +63,50 @@ Géolocalisation: nous ne prendrons que les accident qui ont une coordonnée GPS
 
 # Choix de variables (Data_management.rmd)
 38 variables au total
-Création de variables : Age, secu_or_not, secu_level, grave_or_not
-Suppression de variables : -Num_Acc, -id_vehicule, -num_veh, -com, -hrmn, -an, -an_nais, -grav, -secu1, -secu2, -secu3
+Création de variables : 
+Age, 
+secu_or_not, 
+secu_level, 
+grave_or_not
+
+Suppression de variables car création des autres variables : 
+-Num_Acc, 
+-id_vehicule, 
+-num_veh, 
+-com, 
+-hrmn, 
+-an, 
+-an_nais, 
+-grav, 
+-secu1, 
+-secu2, 
+-secu3
+Suppression de variables car peu remplies : 
+-adr
+-voie, -v1, -v2, -pr, -pr1, -lartpc, -larrout
+-occutc, -senc
+
+
 recodage de variables : 
-
-
+lum
+atm
+catr
+surf
+manv
+place
+trajet
 # Deeplearning with Keras
 37 variables en entrée (sans sélection) => 394 variables dummy
 1 variable de prédiction (grave_or_not)
+
+# Statistique Descriptive (stat_desc.rmd)
+-Nombre d'accidents par mois
+-Nombre d'accidents par jour pour chaque mois
+-Nombre d'accidents par heure
+-Nombre de morts/blesses par mois
+Analyse de corrélation
+- user : locp, etap, actp sont corrélées, choisir une seule parmi les 3
+- caractéristiques : circ et nbv sont corrélées, choisir une seule parmi les circ
+- vehicules: obs et obsm correlées
+
+
