@@ -127,9 +127,35 @@ Models :
 9. Single Layer Neural Network
 10. **cela serait bien de faire un ridge ou lasso**
 
+work_flow_set exemple: 
+2 recettes: base + tune (degree de spline)
+7 modèles : log, rf, bt, SVM_radial, SVM_poly, KNN,neural_network 
+3 metrics : roc_auc, pr_anc, accuracy
+chi_models <- 
+   workflow_set(
+      preproc = list( basic = ames_rec, 
+                      spline_tune = spline_rec_tune
+                      ),
+      models =list(log = log_model,
+                   rf=rf_model,
+                   bt =xgboost_model_tune,
+                   SVM_radial = svm_r_spec_tune,
+                   SVM_poly = svm_p_spec_tune,
+                   KNN = knn_spec_tune,
+                   neural_network = nnet_spec_tune
+                  ),
+      cross = TRUE
+   )
+Donc 14 exemples en tout, avec un accuracy= 0.94
+Hyperparamètres NN
+hidden_units = 9 
+penalty = 0.791
+epochs = 956    
+Recette tuning paramètre   
+deg_free = 11              
+Moel = Preprocessor09_Model2
 
-
-
+Pousser les paramètres et le modèle pour faire la prédiction
 
 # Deeplearning with Keras (neural network.rmd, data 2019 only)
 Two-class classification, or binary classification, 
