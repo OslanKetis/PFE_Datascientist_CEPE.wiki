@@ -69,11 +69,12 @@ _(Data_management.rmd, data 2019 only)_
 
 ## Choix de variables 
 Au total, 44 variables : 36 qualitatives, 8 quantitatives (age et 7 variables météo : Température, Vitesse vent, Rafales, Humidité, rosée, Precipitations_24H, Variation pression) 
+
 Création de variables : 
-Age, 
-secu_or_not, 
-secu_level, 
-grave_or_not
+-Age, 
+-secu_or_not, 
+-secu_level, 
+-grave_or_not
 
 Suppression de variables car création des autres variables : 
 -Num_Acc, 
