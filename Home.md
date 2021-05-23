@@ -5,7 +5,9 @@ Ce wiki a pour vocation le partage des informations sur lesquels notre groupe a 
 ***
 
 # Données Source
-Source: [data.gouv](https://www.data.gouv.fr/fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2019/)
+Source 1: [data.gouv](https://www.data.gouv.fr/fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2019/)
+
+Source 2 : Prévisions Météo France (métropole) 2018-2019 https://public.opendatasoft.com/explore/dataset/arome-0025-sp1_sp2/table/?flg=fr
 
 Les bases de données, extraites du fichier BAAC (Bulletin d'Analyse des Accidents de la Circulation), répertorient l'intégralité des accidents corporels de
 la circulation routière. Ce bulletin est une fiche statistique que remplit les Forces de l'Ordre à la suite d'un accident corporel où ils ont eu à se déplacer. En savoir plus : [baac](https://www.securite-routiere-az.fr/b/baac/)
@@ -37,6 +39,7 @@ La base est réparties en 4 tables:
 * LIEUX qui décrit le lieu principal de l’accident même si celui-ci s’est déroulé à une intersection
 * VEHICULES qui décrit les véhicules impliqués
 * USAGERS qui décrit les usagers impliqués
+Les donnée meteo ont été reliées à la table CARACTERISTIQUES (nom du fichier CARACTERISTIQUES_meteo). Le SIG attribue un metero station à chaque commune dont la distance est mimimum (fond de carte communes en provenence d'IGN)
 
 La géolocalisation de l'accident peut être faite de plusieurs manières:
 * adresse partielle non normalisée (champ adr)
@@ -65,7 +68,7 @@ _(Data_management.rmd, data 2019 only)_
 *** 
 
 ## Choix de variables 
-38 variables au total
+Au total, 44 variables : 36 qualitatives, 8 quantitatives (age et 7 variables météo : Température, Vitesse vent, Rafales, Humidité, rosée, Precipitations_24H, Variation pression) 
 Création de variables : 
 Age, 
 secu_or_not, 
@@ -84,6 +87,7 @@ Suppression de variables car création des autres variables :
 -secu1, 
 -secu2, 
 -secu3
+
 Suppression de variables car peu remplies : 
 -adr
 -voie, -v1, -v2, -pr, -pr1, -lartpc, -larrout
@@ -160,9 +164,9 @@ Moel = Preprocessor09_Model2
 
 Pousser les paramètres et le modèle pour faire la prédiction
 
-# Deeplearning with Keras (neural network.rmd, data 2019 only)
+# Deeplearning with Keras ("neural network - avec data meteo.rmd", data 2019 only)
 Two-class classification, or binary classification, 
-- 37 variables en entrée (sans sélection) => 394 dummy variables 
+- 43 variables en entrée (sans sélection) => 350 dummy variables 
 - 1 variable de prédiction (grave_or_not)
 
 ## Model : 
@@ -170,15 +174,12 @@ First try
 - 2 layers, relu + sigmoid
 - optimizer = optimizer_rmsprop
 - loss = loss_binary_crossentropy
-- epochs = 20
+- epochs = 10
 
-===> accuracy = 0.9832751
+===> accuracy = 0.819
 Selon plot(history), a partir de 5ème epochs le courbe devient stable
 
-Second try
-
-- epochs = 5 (réxécuter "model <- keras_model_sequential()" and "model %>% compile")
-===> accuracy = 0.93
+===> Test set = 0.839
 
 Other try : à calibrer
 
