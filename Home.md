@@ -5,9 +5,10 @@ Ce wiki a pour vocation le partage des informations sur lesquels notre groupe a 
 ***
 
 # Données Source
-Source 1: [data.gouv](https://www.data.gouv.fr/fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2019/)
+* Source 1: [data.gouv](https://www.data.gouv.fr/fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2019/)
 
-Source 2 : Prévisions Météo France (métropole) 2018-2019 https://public.opendatasoft.com/explore/dataset/arome-0025-sp1_sp2/table/?flg=fr
+* Source 2 : Observation météorologique historiques France métropole(SYNOP) 2019
+https://public.opendatasoft.com/explore/dataset/donnees-synop-essentielles-omm/table/?refine.date=2019
 
 Les bases de données, extraites du fichier BAAC (Bulletin d'Analyse des Accidents de la Circulation), répertorient l'intégralité des accidents corporels de
 la circulation routière. Ce bulletin est une fiche statistique que remplit les Forces de l'Ordre à la suite d'un accident corporel où ils ont eu à se déplacer. En savoir plus : [baac](https://www.securite-routiere-az.fr/b/baac/)
@@ -39,7 +40,7 @@ La base est réparties en 4 tables:
 * LIEUX qui décrit le lieu principal de l’accident même si celui-ci s’est déroulé à une intersection
 * VEHICULES qui décrit les véhicules impliqués
 * USAGERS qui décrit les usagers impliqués
-Les donnée meteo ont été reliées à la table CARACTERISTIQUES (nom du fichier CARACTERISTIQUES_meteo). Le SIG attribue un metero station à chaque commune dont la distance est mimimum (fond de carte communes en provenence d'IGN)
+* Les donnée meteo ont été reliées à la table CARACTERISTIQUES (nom du fichier CARACTERISTIQUES_meteo). Le SIG attribue un metero station à chaque commune dont la distance est mimimum (fond de carte communes en provenence d'IGN)
 
 La géolocalisation de l'accident peut être faite de plusieurs manières:
 * adresse partielle non normalisée (champ adr)
